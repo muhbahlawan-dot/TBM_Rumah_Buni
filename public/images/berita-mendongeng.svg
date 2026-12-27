@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Placeholder foto kegiatan mendongeng">
+  <rect width="800" height="500" fill="#071d0c"/>
+  <circle cx="170" cy="120" r="130" fill="#62f03c" opacity="0.1"/>
+  <path d="M260 155 C315 135 365 140 400 160 C435 140 485 135 540 155 L540 315 C485 295 435 300 400 320 C365 300 315 295 260 315 Z" fill="#0e3315" stroke="#62f03c" stroke-width="4"/>
+  <line x1="400" y1="160" x2="400" y2="320" stroke="#62f03c" stroke-width="3"/>
+  <path d="M295 200 L365 192 M295 232 L365 224 M435 192 L505 200 M435 224 L505 232" stroke="#b9c9b5" stroke-width="4" stroke-linecap="round"/>
+  <rect x="210" y="388" width="380" height="44" rx="10" fill="#0d2912" stroke="#28592d" stroke-width="2"/>
+  <text x="400" y="416" text-anchor="middle" fill="#b9c9b5" font-family="system-ui, sans-serif" font-size="16" font-weight="600">FOTO DUMMY MENDONGENG (800x500)</text>
+</svg>

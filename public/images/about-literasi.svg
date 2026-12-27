@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700" width="1400" height="700" role="img" aria-label="Ilustrasi suasana kegiatan literasi Rumah Buni">
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#031106"/>
+      <stop offset="100%" stop-color="#0d2e14"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="700" fill="url(#abg)"/>
+  <circle cx="1150" cy="140" r="320" fill="#62f03c" opacity="0.06"/>
+  <circle cx="240" cy="560" r="240" fill="#2e8a22" opacity="0.1"/>
+  <g opacity="0.35" stroke="#62f03c" stroke-width="2" fill="none">
+    <rect x="860" y="140" width="420" height="420" rx="28"/>
+    <path d="M940 430 L1070 330 L1200 430"/>
+    <path d="M1070 210 C1040 250 1040 295 1070 330 C1100 295 1100 250 1070 210 Z"/>
+    <path d="M980 265 C1015 265 1045 290 1070 330 C1025 320 995 295 980 265 Z"/>
+    <path d="M1160 265 C1125 265 1095 290 1070 330 C1115 320 1145 295 1160 265 Z"/>
+  </g>
+</svg>

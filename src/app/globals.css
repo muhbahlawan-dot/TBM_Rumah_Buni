@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-base: #020a04;
+  --bg-surface: #071a0b;
+  --bg-elevated: #0d2912;
+  --bg-inset: #041207;
+  --bg-featured: #0a2310;
+  --bg-footer: #030e05;
+  --nav-bg: rgba(4, 19, 7, 0.86);
+
+  --accent: #62f03c;
+  --accent-hover: #77f455;
+  --accent-active: #52d92e;
+  --accent-soft: #2e8a22;
+  --accent-text: #62f03c;
+
+  --text-primary: #f3f8f0;
+  --text-muted: #b9c9b5;
+  --text-on-accent: #031205;
+
+  --border-subtle: #28592d;
+  --border-interactive: #4d9144;
+  --border-strong: rgba(98, 240, 60, 0.45);
+  --switch-track: #0d2912;
+  --switch-thumb: #62f03c;
+  --hero-glow-1: rgba(46, 138, 34, 0.34);
+  --hero-glow-2: rgba(98, 240, 60, 0.14);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-base: #f2f2f2;
+  --bg-surface: #ffffff;
+  --bg-elevated: #e3f4d8;
+  --bg-inset: #f7faf5;
+  --bg-featured: #eef8e7;
+  --bg-footer: #e6e8e5;
+  --nav-bg: rgba(255, 255, 255, 0.9);
+
+  --accent: #64bf39;
+  --accent-hover: #74cc4a;
+  --accent-active: #56ad2e;
+  --accent-soft: #9cd971;
+  --accent-text: #2d6a12;
+
+  --text-primary: #1c2419;
+  --text-muted: #595756;
+  --text-on-accent: #102108;
+
+  --border-subtle: #c8cbc6;
+  --border-interactive: #767676;
+  --border-strong: #64bf39;
+  --switch-track: #9cd971;
+  --switch-thumb: #102108;
+  --hero-glow-1: rgba(156, 217, 113, 0.42);
+  --hero-glow-2: rgba(100, 191, 57, 0.18);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* R-39: Every enabled interactive control communicates clickability */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* R-32: High-contrast keyboard focus ring across all elements */
+  :focus-visible {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Prevent browser autofill from overriding dark/light input contrast */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: var(--text-primary);
+    caret-color: var(--text-primary);
+    box-shadow: 0 0 0 1000px var(--bg-inset) inset;
+    transition: background-color 9999s ease-out 0s;
+  }
+}
+
+.hero-atmosphere {
+  background:
+    radial-gradient(760px 460px at 12% 10%, var(--hero-glow-1), transparent 68%),
+    radial-gradient(640px 420px at 92% 8%, var(--hero-glow-2), transparent 65%);
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.surface-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+}
+
+@keyframes reveal-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes reveal-backdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-reveal {
+  animation: reveal-fade-up 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pop {
+  animation: reveal-pop 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-backdrop {
+  animation: reveal-backdrop 180ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

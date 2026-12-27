@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Ilustrasi ruang baca Taman Baca Masyarakat Rumah Buni">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#051709"/>
+      <stop offset="100%" stop-color="#0c2c13"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1cb85c"/>
+      <stop offset="100%" stop-color="#c9e628"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="960" cy="180" r="240" fill="#62f03c" opacity="0.08"/>
+  <circle cx="220" cy="680" r="280" fill="#2e8a22" opacity="0.14"/>
+  <!-- Rak buku arsitektural -->
+  <rect x="110" y="140" width="980" height="500" rx="24" fill="#071a0b" stroke="#28592d" stroke-width="3"/>
+  <line x1="150" y1="305" x2="1050" y2="305" stroke="#28592d" stroke-width="4"/>
+  <line x1="150" y1="470" x2="1050" y2="470" stroke="#28592d" stroke-width="4"/>
+  <!-- Baris buku 1 -->
+  <rect x="180" y="185" width="38" height="120" rx="4" fill="#1d6d34"/>
+  <rect x="226" y="198" width="30" height="107" rx="4" fill="#62f03c" opacity="0.82"/>
+  <rect x="264" y="175" width="44" height="130" rx="4" fill="#134822"/>
+  <rect x="316" y="192" width="34" height="113" rx="4" fill="#3a8b42"/>
+  <rect x="358" y="205" width="46" height="100" rx="4" fill="#25632f"/>
+  <rect x="424" y="210" width="36" height="95" rx="4" fill="#a8d838" opacity="0.85" transform="rotate(-8 424 305)"/>
+  <!-- Buku terbuka di tengah -->
+  <g transform="translate(555, 195)">
+    <path d="M120 20 C75 5 30 8 0 24 L0 104 C35 88 80 86 120 100 C160 86 205 88 240 104 L240 24 C210 8 165 5 120 20 Z" fill="#0e3315" stroke="#62f03c" stroke-width="3"/>
+    <line x1="120" y1="20" x2="120" y2="100" stroke="#62f03c" stroke-width="2.5"/>
+    <line x1="25" y1="44" x2="95" y2="38" stroke="#b9c9b5" stroke-width="3" opacity="0.65"/>
+    <line x1="25" y1="62" x2="95" y2="56" stroke="#b9c9b5" stroke-width="3" opacity="0.45"/>
+    <line x1="145" y1="38" x2="215" y2="44" stroke="#b9c9b5" stroke-width="3" opacity="0.65"/>
+    <line x1="145" y1="56" x2="215" y2="62" stroke="#b9c9b5" stroke-width="3" opacity="0.45"/>
+  </g>
+  <!-- Baris buku 2 -->
+  <rect x="180" y="345" width="48" height="125" rx="4" fill="#19592b"/>
+  <rect x="236" y="362" width="32" height="108" rx="4" fill="#2f8f3e"/>
+  <rect x="276" y="352" width="40" height="118" rx="4" fill="#144420"/>
+  <rect x="760" y="348" width="42" height="122" rx="4" fill="#246f35"/>
+  <rect x="810" y="360" width="34" height="110" rx="4" fill="#62f03c" opacity="0.75"/>
+  <rect x="852" y="340" width="46" height="130" rx="4" fill="#174a23"/>
+  <rect x="906" y="364" width="36" height="106" rx="4" fill="#469e47"/>
+  <!-- Atap rumah & daun buni -->
+  <g transform="translate(490, 495)">
+    <path d="M110 20 L25 82 L25 140 L195 140 L195 82 Z" fill="#0d2b12" stroke="url(#leaf)" stroke-width="3.5"/>
+    <path d="M90 140 L90 100 C90 88 110 78 110 78 C110 78 130 88 130 100 L130 140" fill="#62f03c" opacity="0.85"/>
+  </g>
+  <rect x="150" y="545" width="280" height="58" rx="12" fill="#0a240f" stroke="#28592d" stroke-width="2"/>
+  <text x="290" y="580" text-anchor="middle" fill="#b9c9b5" font-family="system-ui, sans-serif" font-size="18" font-weight="600">FOTO DUMMY RUANG BACA (1200x800)</text>
+</svg>
