@@ -1,34 +1,35 @@
 # Progres Proyek - Rumah Buni
 
-Terakhir diperbarui: 26 Desember 2026
-Posisi saat ini: **Step 4 - Persiapan Deploy & Maintenance (Step 2 selesai, Step 3 opsional/dilewati)**
+Terakhir diperbarui: 27 Desember 2026
+Posisi saat ini: **Sistem Manajemen Perpustakaan Tahap 1–11 Selesai (siap uji browser & deploy Vercel)**
 
 ## Checklist
 - [x] Inisiasi (data usaha & desain terkumpul)
-- [x] STEP 1 - Landing page
-  - [x] Hero
-  - [x] About
-  - [x] Service
-  - [x] Berita/Post
-  - [x] Contact + Google Maps (ikon berwarna brand)
+- [x] STEP 1 - Landing page (utuh, tidak dirombak)
+  - [x] Hero, About, Service, Berita/Post, Contact + Google Maps
   - [x] Section saklar lampu Light/Dark Mode di bawah kontak
   - [x] Animasi AOS & transisi halus UI
-  - [x] Dikonfirmasi pengguna
 - [x] STEP 2 - User management & dashboard (Supabase)
-  - [x] Skema PostgreSQL (`roles`, `users`, `news`, `services`) + bucket Storage `media` di Supabase
-  - [x] Login & register (fix autofill & `color-scheme`)
-  - [x] Role admin & user + proteksi server (`proxy.ts` & server check)
+  - [x] Login, register, role `admin`/`petugas`/`user` + proteksi server (`proxy.ts`)
   - [x] Dashboard: manajemen user, CRUD berita, CRUD layanan (terhubung ke beranda)
-  - [x] Dropdown profil di Navbar (hover/klik-kunci) + tombol Keluar merah
   - [x] Upload media ke Supabase Storage (`src/lib/storage.ts`)
-  - [x] Pembersihan kode mati (`i18n.tsx`, `apps-script.ts`, `RolesManager`, `ChangePasswordForm`)
-  - [x] TypeScript check (`tsc --noEmit`) lulus (setelah exclude `context-mode`)
-- [ ] STEP 3 - Pemesanan (opsional / dilewati kecuali diminta)
+- [x] SISTEM PERPUSTAKAAN (Tahap 1–11)
+  - [x] Tahap 1: Audit proyek & arsitektur
+  - [x] Tahap 2: Migration SQL Supabase (12 tabel baru, 4 sequence, 4 RPC atomik, RLS deny-all)
+  - [x] Tahap 3: Profil anggota & nomor anggota otomatis (`LIB-M######`)
+  - [x] Tahap 4: Kartu anggota digital + QR Code & barcode CODE128 + cetak
+  - [x] Tahap 5: Manajemen buku, kategori, dan eksemplar fisik (`LIB-######`)
+  - [x] Tahap 6: Barcode buku CODE128 + cetak satuan & massal
+  - [x] Tahap 7: Katalog publik (`/katalog`) & pengajuan peminjaman online (`/anggota/peminjaman`)
+  - [x] Tahap 8: Persetujuan permintaan & transaksi peminjaman dengan scanner kamera/USB
+  - [x] Tahap 9: Pengembalian buku dengan scanner + update status otomatis (`available`/`maintenance`/`lost`) + denda
+  - [x] Tahap 10: Dashboard perpustakaan, data anggota, riwayat transaksi/log, dan laporan
+  - [x] Tahap 11: Pemeriksaan `tsc --noEmit`, `eslint src`, dan audit kebocoran secret
 - [ ] STEP 4 - Deploy & maintenance
-  - [ ] Bersihkan lock `.next` / jalankan `npm run build` di lokal tanpa `next dev` berjalan
-  - [ ] Inisialisasi Git & push ke GitHub (pastikan `.env.local` & `context-mode/` tidak ikut jika tidak perlu)
+  - [ ] Commit & push perubahan sistem perpustakaan ke GitHub
+  - [ ] Jalankan `npm run build` lokal (tanpa `next dev` berjalan) & uji alur di browser
   - [ ] Deploy ke Vercel + isi environment variables (`NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SESSION_SECRET`)
-  - [ ] Dikonfirmasi pengguna
+  - [ ] Ganti kata sandi akun admin bawaan sebelum publikasi
 
 ## Catatan & Keputusan
 - Stack dipilih: Next.js 16 (App Router, `src/proxy.ts`) + Tailwind CSS v4 (ramah Vercel).

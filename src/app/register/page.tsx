@@ -11,6 +11,9 @@ export default function RegisterPage() {
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
+  const [memberType, setMemberType] = useState<"umum" | "pelajar" | "mahasiswa">("umum");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -44,6 +47,9 @@ export default function RegisterPage() {
         body: JSON.stringify({
           name: name.trim(),
           email: email.trim(),
+          phone: phone.trim(),
+          address: address.trim(),
+          member_type: memberType,
           password,
         }),
       });
@@ -138,6 +144,65 @@ export default function RegisterPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--border-interactive)] bg-[var(--bg-inset)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/70"
+              />
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="reg-phone"
+                  className="block text-sm font-semibold text-[var(--text-primary)]"
+                >
+                  Nomor telepon
+                </label>
+                <input
+                  id="reg-phone"
+                  type="tel"
+                  autoComplete="tel"
+                  placeholder="08xxxxxxxxxx"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--border-interactive)] bg-[var(--bg-inset)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/70"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="reg-member-type"
+                  className="block text-sm font-semibold text-[var(--text-primary)]"
+                >
+                  Jenis anggota
+                </label>
+                <select
+                  id="reg-member-type"
+                  value={memberType}
+                  onChange={(e) =>
+                    setMemberType(e.target.value as "umum" | "pelajar" | "mahasiswa")
+                  }
+                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--border-interactive)] bg-[var(--bg-inset)] px-3.5 py-2.5 text-sm text-[var(--text-primary)]"
+                >
+                  <option value="umum">Umum</option>
+                  <option value="pelajar">Pelajar</option>
+                  <option value="mahasiswa">Mahasiswa</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="reg-address"
+                className="block text-sm font-semibold text-[var(--text-primary)]"
+              >
+                Alamat
+              </label>
+              <textarea
+                id="reg-address"
+                rows={2}
+                maxLength={300}
+                placeholder="Contoh: Meulaboh, Aceh Barat"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                className="mt-1.5 w-full rounded-xl border border-[var(--border-interactive)] bg-[var(--bg-inset)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/70"
               />
             </div>
 

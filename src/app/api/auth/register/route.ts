@@ -8,6 +8,8 @@ import {
   type UserRecord,
 } from "@/lib/db";
 import { hashPassword, setSessionCookie } from "@/lib/auth";
+import { ensureMemberProfile } from "@/lib/library/queries";
+import { validateMemberProfileInput } from "@/lib/library/validation";
 
 export async function POST(request: Request) {
   try {
@@ -25,11 +27,28 @@ export async function POST(request: Request) {
       name?: string;
       email?: string;
       password?: string;
+      phone?: string;
+      address?: string;
+      member_type?: string;
     };
 
     const name = (body.name || "").trim();
     const email = (body.email || "").trim().toLowerCase();
     const password = body.password || "";
+
+    const profileValidation = validateMemberProfileInput({
+      name,
+      phone: body.phone ?? "",
+      address: body.address ?? "",
+      member_type: body.member_type ?? "umum",
+    });
+
+    if (!profileValidation.ok) {
+      return NextResponse.json(
+        { error: profileValidation.error },
+        { status: 400 }
+      );
+    }
 
     if (name.length < 2) {
       return NextResponse.json(
@@ -65,7 +84,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            "Role default 'user' belum tersedia. Jalankan initTables() di Google Apps Script.",
+            "Role default 'user' belum tersedia di database Supabase.",
         },
         { status: 500 }
       );
@@ -86,6 +105,12 @@ export async function POST(request: Request) {
 
     await insertRow("Users", newUser);
 
+    const { profile } = await ensureMemberProfile(newUser.id, {
+      phone: profileValidation.data.phone,
+      address: profileValidation.data.address,
+      memberType: profileValidation.data.member_type,
+    });
+
     await setSessionCookie({
       userId: newUser.id,
       name: newUser.name,
@@ -101,6 +126,7 @@ export async function POST(request: Request) {
           name: newUser.name,
           email: newUser.email,
           roleName: userRole.name,
+          memberNumber: profile.member_number,
         },
       },
       { status: 201 }

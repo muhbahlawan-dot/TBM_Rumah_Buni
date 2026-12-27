@@ -39,7 +39,7 @@ function matchesImageSignature(buffer: Buffer, mimeType: string): boolean {
  * Menyimpan gambar ke Supabase Storage (cloud permanen & ramah Vercel),
  * atau ke public/uploads/ jika Supabase Storage belum dikonfigurasi.
  */
-export async function saveFile(file: File): Promise<string> {
+export async function saveFile(file: File, folder = ""): Promise<string> {
   const ext = ALLOWED_TYPES[file.type];
   if (!ext) {
     throw new Error("Tipe file harus JPG, PNG, atau WEBP.");
@@ -56,7 +56,9 @@ export async function saveFile(file: File): Promise<string> {
     throw new Error("Isi file tidak sesuai format gambar JPG, PNG, atau WEBP.");
   }
 
-  const safeName = `${Date.now()}-${crypto.randomUUID()}${ext}`;
+  const safeFolder = folder.replace(/[^a-zA-Z0-9_-]/g, "");
+  const fileName = `${Date.now()}-${crypto.randomUUID()}${ext}`;
+  const safeName = safeFolder ? `${safeFolder}/${fileName}` : fileName;
 
   if (isSupabaseConfigured()) {
     const supabase = getSupabaseAdmin();
@@ -75,10 +77,11 @@ export async function saveFile(file: File): Promise<string> {
     return data.publicUrl;
   }
 
-  await fs.mkdir(UPLOAD_DIR, { recursive: true });
-  const fullPath = path.join(UPLOAD_DIR, safeName);
+  const targetDir = safeFolder ? path.join(UPLOAD_DIR, safeFolder) : UPLOAD_DIR;
+  await fs.mkdir(targetDir, { recursive: true });
+  const fullPath = path.join(targetDir, fileName);
   await fs.writeFile(fullPath, buffer);
-  return `/uploads/${safeName}`;
+  return safeFolder ? `/uploads/${safeFolder}/${fileName}` : `/uploads/${fileName}`;
 }
 
 export async function deleteFile(pathOrUrl: string): Promise<void> {

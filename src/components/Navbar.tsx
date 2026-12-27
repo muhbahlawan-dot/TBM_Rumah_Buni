@@ -169,6 +169,22 @@ export function Navbar({ sessionUser = null }: NavbarProps) {
                         )}
                         <Link
                           role="menuitem"
+                          href="/anggota"
+                          onClick={closeProfile}
+                          className="flex min-h-[42px] w-full items-center justify-center rounded-full border border-[var(--border-interactive)] bg-[var(--bg-inset)] px-4 py-2 text-sm font-bold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
+                        >
+                          Area Anggota
+                        </Link>
+                        <Link
+                          role="menuitem"
+                          href="/anggota/kartu"
+                          onClick={closeProfile}
+                          className="flex min-h-[42px] w-full items-center justify-center rounded-full border border-[var(--border-interactive)] bg-[var(--bg-inset)] px-4 py-2 text-sm font-bold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
+                        >
+                          Kartu Anggota
+                        </Link>
+                        <Link
+                          role="menuitem"
                           href="/profil"
                           onClick={closeProfile}
                           className="flex min-h-[42px] w-full items-center justify-center rounded-full border border-[var(--border-interactive)] bg-[var(--bg-inset)] px-4 py-2 text-sm font-bold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"

@@ -105,6 +105,23 @@ export default async function DashboardHomePage() {
           </div>
         </div>
       )}
+
+      <div className="surface-elevated flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5">
+        <div>
+          <p className="text-xs font-bold tracking-[0.12em] text-[var(--accent-text)] uppercase">
+            Sistem Perpustakaan
+          </p>
+          <p className="mt-1 text-base font-extrabold text-[var(--text-primary)]">
+            Kelola buku, barcode, anggota, peminjaman, dan pengembalian.
+          </p>
+        </div>
+        <Link
+          href="/dashboard/perpustakaan"
+          className="inline-flex min-h-[44px] items-center rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-[var(--text-on-accent)] hover:bg-[var(--accent-hover)]"
+        >
+          Buka Dashboard Perpustakaan
+        </Link>
+      </div>
     </div>
   );
 }

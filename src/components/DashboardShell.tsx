@@ -21,10 +21,29 @@ interface DashboardShellProps {
 const navGroups = [
   {
     label: "Ringkasan",
+    adminOnly: false,
     items: [{ href: "/dashboard", title: "Beranda Dashboard" }],
   },
   {
+    label: "Perpustakaan",
+    adminOnly: false,
+    items: [
+      { href: "/dashboard/perpustakaan", title: "Dashboard Perpustakaan" },
+      { href: "/dashboard/buku", title: "Manajemen Buku" },
+      { href: "/dashboard/kategori", title: "Kategori Buku" },
+      { href: "/dashboard/eksemplar", title: "Eksemplar Buku" },
+      { href: "/dashboard/barcode", title: "Barcode & Cetak Label" },
+      { href: "/dashboard/anggota", title: "Data Anggota" },
+      { href: "/dashboard/permintaan", title: "Permintaan Peminjaman" },
+      { href: "/dashboard/peminjaman", title: "Transaksi Peminjaman" },
+      { href: "/dashboard/pengembalian", title: "Pengembalian" },
+      { href: "/dashboard/riwayat", title: "Riwayat Transaksi" },
+      { href: "/dashboard/laporan", title: "Laporan" },
+    ],
+  },
+  {
     label: "Konten & Pengguna",
+    adminOnly: true,
     items: [
       { href: "/dashboard/news", title: "Berita & Kegiatan" },
       { href: "/dashboard/services", title: "Manajemen Layanan" },
@@ -37,6 +56,8 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const isAdmin = user.roleName.trim().toLowerCase() === "admin";
+  const visibleGroups = navGroups.filter((group) => !group.adminOnly || isAdmin);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -53,7 +74,7 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
   function renderNavLinks(onNavigate?: () => void) {
     return (
       <div className="space-y-6">
-        {navGroups.map((group) => (
+        {visibleGroups.map((group) => (
           <div key={group.label}>
             <p className="px-3 text-xs font-bold tracking-[0.12em] text-[var(--text-muted)] uppercase">
               {group.label}

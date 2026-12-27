@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { DashboardShell } from "@/components/DashboardShell";
-import { getVerifiedSessionUser, isAdminRole } from "@/lib/auth";
+import { getVerifiedSessionUser, isStaffRole } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +16,7 @@ export default async function DashboardLayout({
     redirect("/login?next=/dashboard");
   }
 
-  if (!isAdminRole(user.roleName)) {
+  if (!isStaffRole(user.roleName)) {
     redirect("/");
   }
 

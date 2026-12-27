@@ -78,11 +78,12 @@ export const siteConfig = {
     emailUrl: "mailto:rumahbuni@gmail.com",
   },
   navLinks: [
-    { label: "Tentang", href: "#tentang" },
-    { label: "Layanan", href: "#layanan" },
-    { label: "Jam Buka", href: "#jam-buka" },
-    { label: "Kegiatan", href: "#berita" },
-    { label: "Kontak", href: "#kontak" },
+    { label: "Tentang", href: "/#tentang" },
+    { label: "Layanan", href: "/#layanan" },
+    { label: "Katalog", href: "/katalog" },
+    { label: "Jam Buka", href: "/#jam-buka" },
+    { label: "Kegiatan", href: "/#berita" },
+    { label: "Kontak", href: "/#kontak" },
   ],
   services: [
     {

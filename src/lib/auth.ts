@@ -144,3 +144,13 @@ export async function getVerifiedSessionUser(): Promise<VerifiedSessionUser | nu
 export function isAdminRole(roleName: string): boolean {
   return roleName.trim().toLowerCase() === "admin";
 }
+
+export function isStaffRole(roleName: string): boolean {
+  const role = roleName.trim().toLowerCase();
+  return role === "admin" || role === "petugas";
+}
+
+export function isMemberRole(roleName: string): boolean {
+  const role = roleName.trim().toLowerCase();
+  return role === "user" || role === "anggota";
+}
